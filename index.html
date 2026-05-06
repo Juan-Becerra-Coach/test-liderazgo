@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Liderazgo - Juan Becerra</title>
+    <style>
+        :root {
+            --primary: #1589a0;
+            --secondary: #4db999;
+            --dark: #075269;
+            --bg: #f4f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(7, 82, 105, 0.15);
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header-img {
+            max-width: 200px;
+            border-radius: 50%;
+            border: 4px solid var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .author-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .intro {
+            background: #f8fafc;
+            padding: 20px;
+            border-left: 5px solid var(--primary);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 10px;
+        }
+
+        .question-label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+            background-color: white;
+            font-size: 1rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--dark);
+        }
+
+        #result {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            border: 3px solid var(--secondary);
+            border-radius: 15px;
+            background-color: #ffffff;
+        }
+
+        .style-title {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .cta-section {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f0fdfa;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px dashed var(--secondary);
+        }
+
+        .cta-buttons-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .btn-whatsapp { background-color: #25d366; }
+        .btn-instagram { background-color: #e1306c; }
+
+        .cta-button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-section">
+        <img src="https://i.postimg.cc/G2JRYW00/2Foto-perfil-ig2026.png" alt="Juan Becerra" class="header-img">
+        <span class="author-name">Juan Becerra - Coach de Equipos de Salud -</span>
+    </div>
+
+    <div class="intro">
+        Todos somos líderes porque ejercemos influencia en algún ámbito de nuestra vida. El punto es cómo puedo ser un buen líder, cómo delegar, motivar, corregir errores y llevar a mi equipo a un nivel más alto. Como enfermeros y agentes de salud tenemos este gran desafío.
+    </div>
+
+    <form id="testForm">
+        <div class="question">
+            <span class="question-label">1. Sueño y metas:</span>
+            <select name="q1" required>
+                <option value="" disabled selected>Selecciona una opción...</option>
+                <option value="n">Merezco que otros me den las cosas sin trabajar por ellas.</option>
+                <option value="s">Sueño en grande y actúo; sé que debo trabajar para llegar.</option>
+                <option value="e">Evito soñar para no enfrentar el miedo al fallo.</option>
+                <option value="i">Mis metas son mínimas porque dudo de mi capacidad.</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <span class="question-label">2. Escucha y opinión ajena:</span>
+            <select name="q2" required>
+                <option value="" disabled selected>Selecciona una opción...</option>
+                <option value="n">No me sirve; mi opinión es la única válida.</option>
+                <option value="s">Sostengo mi punto con flexibilidad y confianza.</option>
+                <option value="e">Evito el desacuerdo por temor a perder aprobación.</option>
+                <option value="i">Busco constantemente reafirmación externa.</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <span class="question-label">3. Ante el error:</span>
+            <select name="q3" required>
+                <option value="" disabled selected>Selecciona una opción...</option>
+                <option value="n">Me irrito y tomo decisiones alocadas para ocultarlo.</option>
+                <option value="s">Lo corrijo y aprendo; es parte del proceso.</option>
+                <option value="e">Me inhibo ante la crítica y trato de esconderlo.</option>
+                <option value="i">Me paralizo y cuestiono mis habilidades.</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <span class="question-label">4. Pedir consejo:</span>
+            <select name="q4" required>
+                <option value="" disabled selected>Selecciona una opción...</option>
+                <option value="n">Lo vivo como una debilidad o humillación.</option>
+                <option value="s">Es una fuente indispensable de crecimiento.</option>
+                <option value="e">Me cuesta pedirlo para no quedar expuesto.</option>
+                <option value="i">No decido nada sin múltiples opiniones previas.</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <span class="question-label">5. Toma de decisiones:</span>
+            <select name="q5" required>
+                <option value="" disabled selected>Selecciona una opción...</option>
+                <option value="n">Decido por omnipotencia sin ver riesgos.</option>
+                <option value="s">Evalúo con seguridad escenarios positivos y negativos.</option>
+                <option value="e">Soy indeciso y postergo los asuntos complejos.</option>
+                <option value="i">Dificultad extrema incluso en decisiones simples.</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <span class="question-label">6. Enseñar a otros:</span>
+            <select name="q6" required>
+                <option value="" disabled selected>Selecciona una opción...</option>
+                <option value="n">Busco que vean cuánto sé; mi lema es "mírenme".</option>
+                <option value="s">Me preocupa que el otro realmente aprenda y crezca.</option>
+                <option value="e">Mantengo bajo perfil y evito la exposición grupal.</option>
+                <option value="i">Dudo de si mi conocimiento es correcto o valioso.</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <span class="question-label">7. Relación con la gente:</span>
+            <select name="q7" required>
+                <option value="" disabled selected>Selecciona una opción...</option>
+                <option value="n">Utilizo a las personas para mis fines personales.</option>
+                <option value="s">Me relaciono por igual con todos los niveles del equipo.</option>
+                <option value="e">Trabajo solo con grupos pequeños y soy muy cauteloso.</option>
+                <option value="i">Me siento inferior a los demás socialmente.</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <span class="question-label">8. Feedback externo:</span>
+            <select name="q8" required>
+                <option value="" disabled selected>Selecciona una opción...</option>
+                <option value="n">Ignoro todo lo que no sea admiración directa.</option>
+                <option value="s">Lo uso como estímulo para mirar hacia adentro.</option>
+                <option value="e">Temor extremo al rechazo o la desaprobación.</option>
+                <option value="i">Dependo totalmente de la aprobación para actuar.</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <span class="question-label">9. Hablar de mí:</span>
+            <select name="q9" required>
+                <option value="" disabled selected>Selecciona una opción...</option>
+                <option value="n">Hablo siempre de mí; el otro no me importa.</option>
+                <option value="s">Busco el intercambio; la comunicación es compartida.</option>
+                <option value="e">Soy reservado y evito hablar de mis sentimientos.</option>
+                <option value="i">Hablo poco por miedo a quedar en evidencia.</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <span class="question-label">10. Sinceridad (digo lo que pienso):</span>
+            <select name="q10" required>
+                <option value="" disabled selected>Selecciona una opción...</option>
+                <option value="n">Me enojo intensamente si me contradicen.</option>
+                <option value="s">Sostengo mi punto con confianza y respeto.</option>
+                <option value="e">Evito el conflicto por la tensión que me genera.</option>
+                <option value="i">Prefiero callar por miedo al rechazo.</option>
+            </select>
+        </div>
+
+        <button type="submit">Ver Resultado del Test</button>
+    </form>
+
+    <div id="result">
+        <h2 id="resultStyle" class="style-title"></h2>
+        <p id="resultText"></p>
+        
+        <div class="cta-section">
+            <h3>¿Querés llevar tu liderazgo al siguiente nivel?</h3>
+            <p>Agenda una sesión estratégica para fortalecer tu seguridad y la de tu equipo.</p>
+            <div class="cta-buttons-container">
+                <a href="https://wa.me/5491154958748" target="_blank" class="cta-button btn-whatsapp">
+                    📱 WhatsApp Coaching
+                </a>
+                <a href="https://instagram.com/juanbecerracoach" target="_blank" class="cta-button btn-instagram">
+                    📸 Instagram
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const conclusions = {
+        n: {
+            title: "Liderazgo Narcisista",
+            text: "Actualmente **estás siendo** un líder con tendencia narcisista. Esto implica que podrías estar priorizando el estatus sobre el crecimiento del equipo. Recordá que el narcisista a menudo actúa por omnipotencia pero guarda una ira intensa ante el error. Tenés que trabajar para pasar al estilo de seguridad."
+        },
+        s: {
+            title: "Liderazgo de Seguridad",
+            text: "¡Felicitaciones! Actualmente **estás siendo** un líder seguro. Administrás tus miedos, aprendés de los errores y valorás al otro. Este es el mejor estilo para un agente de salud; seguí cultivándolo."
+        },
+        e: {
+            title: "Liderazgo Evitativo",
+            text: "Actualmente **estás siendo** un líder evitador. Es probable que estés alejando la ansiedad a través de la indecisión o el aislamiento. Tenés que trabajar para pasar al estilo de seguridad, que es el ideal para un buen liderazgo."
+        },
+        i: {
+            title: "Liderazgo Inseguro",
+            text: "Actualmente **estás siendo** un líder con rasgos de inseguridad. Esto se manifiesta en una necesidad constante de reafirmación externa. Tenés que trabajar para fortalecer tu confianza interna y pasar al estilo de seguridad."
+        }
+    };
+
+    document.getElementById('testForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const data = new FormData(this);
+        const counts = { n: 0, s: 0, e: 0, i: 0 };
+        
+        for (let val of data.values()) {
+            counts[val]++;
+        }
+
+        let max = 's';
+        if (counts.n > counts[max]) max = 'n';
+        if (counts.e > counts[max]) max = 'e';
+        if (counts.i > counts[max]) max = 'i';
+
+        const res = conclusions[max];
+        document.getElementById('resultStyle').innerText = "Tu estilo predominante: " + res.title;
+        document.getElementById('resultText').innerHTML = res.text + "<br><br>Recordá que siempre podemos crecer para alcanzar un liderazgo basado en la seguridad.";
+        document.getElementById('result').style.display = 'block';
+
+        window.scrollTo({
+            top: document.getElementById('result').offsetTop - 20,
+            behavior: 'smooth'
+        });
+    });
+</script>
+
+</body>
+</html>
